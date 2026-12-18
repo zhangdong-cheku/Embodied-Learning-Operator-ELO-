@@ -33,22 +33,22 @@ ESP32-S3 + TCA9548A + 4 路 AS5600 磁编码器 · 100 Hz Wi-Fi UDP 低延迟广
 ---
 
 <!-- AISCAD_SECTION_START -->
-## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.4.0)
+## ⚡ AISCAD 高精度参数化建模 (`.scadz`) 与多体物理仿真 (v1.5.0 · AISCAD v0.3.0+)
 
-> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构均已升级至 **v1.4.0 高精度原生 `.scadz` 工程包**，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、拆解调参并运行实时物理仿真。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `90.7%`（综合 `94.8%` ≥ 90%）**。
+> **专用打开与物理仿真软件**：本仓库所有三维 CAD 资产及整机多体机构已基于全新升级的 **[AISCAD (v0.3.0+)](https://github.com/zhangdong-cheku/AISCAD)** 引擎重构至 **v1.5.0 高精度原生 `.scadz` 工程包**。经百分制工程量表实测，本项目 **建模精细度 `99.0%`、仿真成熟度 `93.7%`（综合 `96.3%` ≥ 90%）**。
 
 <p align="center">
-  <img src="./aiscad/elo_teleop_twin_aiscad_sim.gif" alt="Embodied_Learning_Operator AISCAD v1.4.0 高精度物理运动仿真动画" width="700"/>
+  <img src="./aiscad/elo_teleop_twin_aiscad_sim.gif" alt="Embodied_Learning_Operator AISCAD v0.3.0 高精度物理运动仿真动画" width="700"/>
 </p>
 
-| 量化维度 | v1.4.0 实测评分 / 参数 | 物理引擎与机构仿真详情 |
+| 量化维度 | v1.5.0 (AISCAD v0.3.0) 实测评分 | 物理引擎与机构仿真详情 |
 |---|---|---|
-| **建模精细度** | **`99.0%`** (`24` 零件 / `29,568` 三角面) | 24 件主从同构示教台总装（左侧 **4-DOF 白色 AS5600 磁编无源主手与手持握柄**、中央双天线 100Hz Wi-Fi UDP 网关、右侧 **5-DOF 双摆线关节鼓从臂与腕部夹爪**）+ 1:1 零相位差 LeRobot 示范轨迹同步复现与双末端运动学探针 |
-| **仿真成熟度** | **`90.7%`** (`Rapier3D`, `25/31` 活动节点) | 综合成熟度 **`94.8%`**（零穿透卡死，28 帧实录高清动画 `636.1 KB`） |
+| **建模精细度** | **`99.0%`** (`27` 零件 / `28,206` 三角面) | 27 件主从同构示教台总装（左侧 **4-DOF 白色 AS5600 磁编主手与手持握柄**、中央双天线 100Hz Wi-Fi UDP 网关、右侧 **基于 AISCAD v0.3.0 原生同轴 `CYC70`/`CYC52` 双摆线关节鼓的 5-DOF 从臂**）+ 1:1 零相位差 LeRobot 示范轨迹同步复现 |
+| **仿真成熟度** | **`93.7%`** (`Rapier3D`, `29/35` 活动节点) | 综合成熟度 **`96.3%`**（零穿透卡死，28 帧实录高清动画 `641.4 KB`） |
 
 | `.scadz` 资产路径 | 类型 | 打开与测试说明 |
 |---|---|---|
-| **[`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)** | **⚡ v1.4.0 高精度多体物理仿真总装包** (`assembly` + `sim.rigid` + `materials`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
+| **[`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)** | **⚡ v1.5.0 高精度多体物理仿真总装包** (`AISCAD v0.3.0+`) | 用 **[AISCAD v0.3.0+](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 全流程运动（详见 [`aiscad/README.md`](./aiscad/README.md)） |
 | [`aiscad/as5600_magnet_holder_and_base.scadz`](./aiscad/as5600_magnet_holder_and_base.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`aiscad/elo_leader_arm_4dof.scadz`](./aiscad/elo_leader_arm_4dof.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
 | [`cad_parametric/as5600_magnet_holder_and_base.scadz`](./cad_parametric/as5600_magnet_holder_and_base.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |

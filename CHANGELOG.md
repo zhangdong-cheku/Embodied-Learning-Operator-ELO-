@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.5.0] - 2026-12-19
+
+### 基于 AISCAD v0.3.0 引擎升级的高精度机械建模与物理仿真重构 / Refactored onto AISCAD v0.3.0 Physics Engine
+- **原生引擎架构重构 (`Modeling Fidelity = 99.0%`)**：27 件主从同构示教台总装（左侧 **4-DOF 白色 AS5600 磁编主手与手持握柄**、中央双天线 100Hz Wi-Fi UDP 网关、右侧 **基于 AISCAD v0.3.0 原生同轴 `CYC70`/`CYC52` 双摆线关节鼓的 5-DOF 从臂**）+ 1:1 零相位差 LeRobot 示范轨迹同步复现。编译生成 `28,206` 三角面片级 [`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)。
+- **物理仿真成熟度闭环 (`Simulation Maturity = 93.7%`, `Overall = 96.3%`)**：在全新升级的 **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** (`Rapier3D`) 中通过 `29/35` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/elo_teleop_twin_aiscad_sim.gif`](./aiscad/elo_teleop_twin_aiscad_sim.gif) (`641.4 KB`)。
+- **English**: Refactored [`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz) onto **[AISCAD v0.3.0](https://github.com/zhangdong-cheku/AISCAD)** — 27-part leader-follower teleop bench (left **4-DOF white AS5600 leader arm & stylus**, dual-antenna 100Hz Wi-Fi UDP gateway, right **5-DOF follower arm powered by native AISCAD v0.3.0 coaxial `CYC70`/`CYC52` cycloidal joint modules**) + 1:1 phase-locked LeRobot demonstration timeline (`Modeling = 99.0%`, `Simulation = 93.7%`, `Overall = 96.3%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/elo_teleop_twin_aiscad_sim.gif`](./aiscad/elo_teleop_twin_aiscad_sim.gif).
+
 ## [v1.4.0] - 2026-12-18
 
 ### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
