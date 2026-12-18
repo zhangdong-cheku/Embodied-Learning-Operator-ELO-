@@ -77,7 +77,19 @@ def udp_worker():
         except Exception:
             pass
 
+import argparse
+
+
 def main():
+    global UDP_PORT
+    parser = argparse.ArgumentParser(description="ELO Wi-Fi UDP -> PyBullet real-time URDF teleoperation")
+    parser.add_argument("--port", type=int, default=UDP_PORT, help="UDP listen port (default: 40001)")
+    parser.add_argument("--urdf", default=os.path.join(HERE, "assembled_arm", "urdf", "assembled_arm.urdf"), help="Path to robot URDF")
+    parser.add_argument("--deadband", type=float, default=0.5, help="Angle update deadband in degrees (default: 0.5)")
+    args = parser.parse_args()
+
+    UDP_PORT = args.port
+
     t = threading.Thread(target=udp_worker, daemon=True)
     t.start()
     udp_ready.wait()
@@ -89,8 +101,7 @@ def main():
     p.configureDebugVisualizer(p.COV_ENABLE_SHADOWS, 0)
     p.configureDebugVisualizer(p.COV_ENABLE_GUI, 1)
     p.setAdditionalSearchPath(pybullet_data.getDataPath())
-    urdf_path = os.path.join(HERE, "assembled_arm", "urdf", "assembled_arm.urdf")
-    arm_id = p.loadURDF(urdf_path, baseOrientation=p.getQuaternionFromEuler([0.0, np.pi, 0.0]), useFixedBase=1, flags=p.URDF_USE_SELF_COLLISION | p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
+    arm_id = p.loadURDF(args.urdf, baseOrientation=p.getQuaternionFromEuler([0.0, np.pi, 0.0]), useFixedBase=1, flags=p.URDF_USE_SELF_COLLISION | p.URDF_USE_SELF_COLLISION_EXCLUDE_PARENT)
     arm_dof = 5
     prev_degs = None
     try:
@@ -109,13 +120,15 @@ def main():
                 prev_degs = sim_degs.copy()
             else:
                 diff = np.abs(sim_degs - prev_degs)
-                if np.any(diff >= 0.5):
+                if np.any(diff >= args.deadband):
                     rads = np.deg2rad(sim_degs) * JOINT_SIGN
                     for j in range(arm_dof):
-                        if diff[j] >= 0.5:
+                        if diff[j] >= args.deadband:
                             p.resetJointState(arm_id, j, float(rads[j]))
                             prev_degs[j] = sim_degs[j]
             time.sleep(0.002)
+    except KeyboardInterrupt:
+        pass
     finally:
         shutdown_evt.set()
         p.disconnect()

@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.2.0] - 2026-12-18
+
+### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
+- **代码优化**：优化 [`feedback_live_test1.py`](./程序/demo_teleoperation/simulate/feedback_live_test1.py)：新增 `--port`、`--urdf`、`--deadband` 命令行参数与 `Ctrl+C` 优雅退出机制，支持跨目录直接启动。
+- **代码优化**：新增独立二进制 UDP 帧编解码库与 EMA+死区防抖滤波器 [`程序/demo_teleoperation/elo_protocol.py`](./程序/demo_teleoperation/elo_protocol.py)（精确匹配 `WiFi_Handler.cpp` 帧头 `0xAA 0x55 0x03 0x01`），配套 3 项单元测试 [`tests/test_elo_protocol.py`](./tests/test_elo_protocol.py)。
+- **设计优化**：新增兼容 `AISCAD` 的参数化模型 `cad_parametric/as5600_magnet_holder_and_base.scad` 与工程设计优化报告 `docs/DESIGN_OPTIMIZATION.md`。
+- **中英文系统说明与全套方案**：新增 `docs/SYSTEM_SPEC_ZH.md`、`docs/SYSTEM_SPEC_EN.md`、`docs/FULL_SOLUTION_ZH.md`、`docs/FULL_SOLUTION_EN.md` 及机读 `bom/BOM.csv`。
+
 ## [v1.1.0] - 2026-12-18
 
 ### 整理与升级 / Repository Upgrade & Standardization
