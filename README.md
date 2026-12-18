@@ -1,31 +1,133 @@
-# Embodied-Learning-Operator
-具身学习操控器
+<div align="center">
 
-<p align="center">  
-  <img src="pictures/操控机.jpg" width="800"/>
-  
-该机械臂摇操系统采用 AS5600 磁编码器和 ESP32 控制平台构建。
-系统通过四路磁编码器实时采集关节角度变化，ESP32 对数据进行处理后以蓝牙广播方式发送至上位机或移动终端。
-终端接收数据并将关节角映射至三维仿真环境，实现摇操系统与虚拟模型的同步交互。
+# Embodied Learning Operator (ELO)
 
-This robotic arm teleoperation system is built using AS5600 magnetic encoders and the ESP32 control platform.
-The system collects real-time joint angle changes through four magnetic encoder channels, and the ESP32 processes the data and broadcasts it via Bluetooth to a host device or mobile terminal.
-The terminal receives the data and maps the joint angles into a 3D simulation environment, achieving synchronized interaction between the teleoperation system and the virtual model.
+**开源具身学习操控器与机械臂遥操作仿真系统**  
+ESP32-S3 + TCA9548A + 4 路 AS5600 磁编码器 · 100 Hz Wi-Fi UDP 低延迟广播 · PyBullet 实时 URDF 双向同步映射
 
-该机械臂控制系统在启动阶段实现物理世界向仿真世界的状态映射；
-在工作阶段，当在仿真环境中输入目标关节角时，系统可将指令由仿真世界映射回物理世界，从而驱动真实机械臂动作。
-同时支持通过鼠标拖拽与键盘指令对机械臂进行控制。
+[![License: MIT](https://img.shields.io/badge/License-MIT-f59f00.svg)](./LICENSE)
+[![Hardware](https://img.shields.io/badge/Hardware-ESP32--S3%20%2B%20TCA9548A%20%2B%204x%20AS5600-2563eb.svg)](#系统架构与通信协议)
+[![Simulation](https://img.shields.io/badge/Simulation-PyBullet%20%7C%20ROS%20URDF-0f766e.svg)](#目录结构)
+[![Ecosystem](https://img.shields.io/badge/MOOC2.AI-张工的车库-7c3aed.svg)](https://mooc2.ai)
 
-During the initialization phase, the robotic arm control system maps the state of the physical world to the simulation environment.
-During operation, when a target joint angle is entered in the simulation environment, the system maps the command back to the physical world to drive the real robotic arm.
-The system also supports robotic arm control through mouse dragging and keyboard input.
+**简体中文** | [English](./README_EN.md)
 
-<p align="center">  
-  <img src="pictures/操控机.gif" width="800"/>
+</div>
 
-## 致谢
-感谢项目组成员岳国文在项目迭代与数据处理中做出的贡献，感谢张东老师在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+---
 
-## 加入社区
-<p align="center">  
-  <img src="QQ群/QQ群.png" width="400"/>
+<p align="center">
+  <img src="./pictures/操控机.jpg" alt="具身学习操控器 ELO 硬件实物" width="680"/>
+</p>
+
+## 项目简介
+
+**Embodied_Learning_Operator（ELO，具身学习操控器）** 是由 **墨刻具身工场 · 张工的车库 · [MOOC2.AI](https://mooc2.ai)** 开源的低成本机械臂主从遥操作与具身智能数据采集系统（基于 **MIT 协议** 开源）。
+
+系统以 **ESP32-S3 + TCA9548A I2C 多路复用器 + 4 路 AS5600 12 位磁编码器** 实时采集主手关节相对转角（100 Hz），通过低延迟 **Wi-Fi UDP 广播（端口 `40001`）** 将关节角实时映射至 **PyBullet 三维 URDF 机械臂仿真环境**（`assembled_arm.urdf`），并支持鼠标拖拽、键盘微调与从仿真空间向真实机械臂（如 [`6-DOF_Articulated_Robot_ArmV1`](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1)）的反向指令映射，适用于模仿学习（Imitation Learning）轨迹示范采集与低成本遥操作验证。
+
+<p align="center">
+  <img src="./pictures/操控机.gif" alt="具身学习操控器与 PyBullet 三维仿真同步演示" width="680"/>
+</p>
+
+---
+
+## 系统架构与通信协议
+
+```mermaid
+flowchart LR
+    ENC["4 × AS5600 磁编码器<br/>TCA9548A (I2C 0x70)<br/>SDA=18 / SCL=17"] -->|100 Hz 采样| ESP["ESP32-S3<br/>AS5600read.ino"]
+    ESP -->|"Wi-Fi UDP Broadcast :40001<br/>Frame: 0xAA 0x55 0x03 0x01"| SIM["PC 上位机<br/>feedback_live_test1.py<br/>PyBullet + assembled_arm.urdf"]
+    SIM -->|双向角度指令 / 轨迹数据| ARM["真实机械臂<br/>6-DOF_Articulated_Robot_ArmV1"]
+```
+
+- **I2C 接线（ESP32-S3）**：`MY_SDA = GPIO 18`，`MY_SCL = GPIO 17`；TCA9548A 地址 `0x70`，通道 `0~3` 各接 1 片 AS5600 磁编码器；上电自动记录初始零位基准 `base_rad[0..3]`。
+- **UDP 数据帧**：端口 `40001`，帧头 `0xAA 0x55 0x03 0x01`，以 10 ms 周期（100 Hz）发送 4 路关节相对角度，低延迟同步驱动 PyBullet 仿真机械臂。
+
+---
+
+## 目录结构
+
+> *v1.1.0 更新*：原 `demo_teleoperation.7z` 压缩包已完整解压至仓库目录，便于直接在 GitHub 在线浏览源码、URDF 与 STL 网格，并清理了固件中硬编码的本地 Wi-Fi 密码。
+
+```text
+Embodied_Learning_Operator/
+├── 程序/
+│   └── demo_teleoperation/
+│       ├── AS5600read/
+│       │   ├── AS5600read.ino          # ESP32-S3 + TCA9548A + 4× AS5600 UDP 广播固件
+│       │   ├── AS5600.h / .cpp         # AS5600 角度读取与累计驱动
+│       │   ├── WiFi_Handler.h / .cpp   # Wi-Fi STA/AP 连接与 UDP 组包发送
+│       │   ├── lowpass_filter.h / .cpp # 一阶低通滤波
+│       │   ├── WIFI_trans.py           # PC 端 UDP 数据接收调试脚本
+│       │   ├── save_as5600_data.py     # 关节轨迹录制保存为 CSV 工具
+│       │   └── as5600_data.csv         # 实测采样示例数据
+│       ├── simulate/
+│       │   ├── feedback_live_test1.py  # PyBullet 实时 UDP 遥操作仿真主程序
+│       │   └── assembled_arm/          # 完整 ROS URDF 描述包（urdf/ + 6 件 STL 网格 + launch/）
+│       ├── 使用文档/
+│       │   └── 使用说明.docx           # 图文版烧录与运行说明
+│       └── requirements.txt            # Python 依赖（pybullet / numpy / pyserial）
+├── pictures/                           # 实物照片与实时遥操作 GIF
+├── QQ群/                               # 开源社区交流群二维码
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+└── LICENSE                             # MIT 开源许可证
+```
+
+---
+
+## 快速开始
+
+### 1. 硬件准备与 ESP32-S3 固件烧录
+1. 准备 **ESP32-S3 开发板 + TCA9548A I2C 扩展板 + 4 × AS5600 磁编码器**，按 `SDA = GPIO 18`、`SCL = GPIO 17` 接线。
+2. 用 Arduino IDE 打开 [`程序/demo_teleoperation/AS5600read/AS5600read.ino`](./程序/demo_teleoperation/AS5600read/AS5600read.ino)。
+3. 将代码中的 Wi-Fi 占位符替换为你的电脑热点或 2.4GHz 局域网 Wi-Fi：
+   ```cpp
+   const char* ssid = "YOUR_WIFI_SSID";
+   const char* password = "YOUR_WIFI_PASSWORD";
+   ```
+4. 编译并上传至 ESP32-S3，在串口监视器（`115200 bps`）确认连接成功并持续打印 `joint1..4` 实时角度。
+
+### 2. 启动 PyBullet 实时遥操作仿真
+```bash
+cd 程序/demo_teleoperation
+pip install -r requirements.txt
+cd simulate
+python feedback_live_test1.py
+```
+确保 PC 与 ESP32-S3 处于同一局域网并放行 UDP `40001` 端口，掰动主手操控器即可在 PyBullet 窗口中看到机械臂低延迟同步运动。
+
+---
+
+## MOOC2.AI · 墨刻具身工场开源生态
+
+| 类别 | 开源仓库 | 简介 |
+|---|---|---|
+| 参数化 CAD & 仿真 | [AISCAD](https://github.com/zhangdong-cheku/AISCAD) | 开源参数化 3D CAD、`.scadz` 多零件拆装、MuJoCo/Rapier 物理仿真、FEM 与离线 AI 建模工作台 |
+| 感知与遥操作 | **[Embodied_Learning_Operator](https://github.com/zhangdong-cheku/Embodied_Learning_Operator)** | **本项目**：4 路 AS5600 具身学习操控器（ESP32-S3 UDP + PyBullet URDF 遥操作） |
+| 感知与遥操作 | [Robotic-Arm-Teleoperation-System](https://github.com/zhangdong-cheku/Robotic-Arm-Teleoperation-System) | 机械臂远程遥操作系统架构与接口规划 |
+| 感知与遥操作 | [Embodied_Perception_Head](https://github.com/zhangdong-cheku/Embodied_Perception_Head) | 仿生多舵机具身感知头 |
+| 感知与遥操作 | [Hand-Vision-Perception-System](https://github.com/zhangdong-cheku/Hand-Vision-Perception-System) | 手部视觉姿态感知系统 |
+| 机械臂与关节 | [6-DOF_Articulated_Robot_ArmV1](https://github.com/zhangdong-cheku/6-DOF_Articulated_Robot_ArmV1) | 六自由度关节式机械臂（推荐配套受控机械臂） |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V1](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V1) | 70.115:1 行星摆线复合减速机 |
+| 机械臂与关节 | [3D-Printed-Cycloidal-Drive-V2](https://github.com/zhangdong-cheku/3D-Printed-Cycloidal-Drive-V2) | 225:1 双摆线关节执行器 |
+| 机械臂与关节 | [MOOC2_ROBOT](https://github.com/zhangdong-cheku/MOOC2_ROBOT) | 木克兔桌面具身机械臂 |
+| 末端执行器 | [Multi-Finger-Dexterous-Manipulator](https://github.com/zhangdong-cheku/Multi-Finger-Dexterous-Manipulator) | 10 舵机五指灵巧操作手 |
+| 末端执行器 | [Rotary_Gripper_EE](https://github.com/zhangdong-cheku/Rotary_Gripper_EE) | 旋转手腕开合夹爪末端执行器 |
+| 移动与整机平台 | [VLS-AGV](https://github.com/zhangdong-cheku/VLS-AGV) | 垂直滑台自主机器人小车 |
+| 移动与整机平台 | [Dual-Arm_Wheeled_Robot](https://github.com/zhangdong-cheku/Dual-Arm_Wheeled_Robot) | 双臂轮式具身机器人整机路线图 |
+
+---
+
+## 致谢与社区
+
+感谢项目组成员 **岳国文** 在硬件搭建、ESP32 遥操作通信与 PyBullet 仿真集成中的贡献，感谢 **张冬老师** 在项目方案上的精准指导，也感谢项目组其他成员的通力协作。
+
+<p align="center">
+  <img src="./QQ群/QQ群.png" alt="开源社区交流 QQ 群二维码" width="320"/>
+</p>
+
+## 开源协议
+
+本项目基于 **[MIT License](./LICENSE)** 开源。详情请参阅 [CONTRIBUTING.md](./CONTRIBUTING.md) 与 [CHANGELOG.md](./CHANGELOG.md)。
