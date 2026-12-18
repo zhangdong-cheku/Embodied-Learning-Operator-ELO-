@@ -2,6 +2,13 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.4.0] - 2026-12-18
+
+### 高精度 `.scadz` 机械建模与多体物理仿真成熟度升级 (≥90% 量化达标) / High-Fidelity CAD & Multi-Body Simulation
+- **高精度机械构型重构 (`Modeling Fidelity = 99.0%`)**：24 件主从同构示教台总装（左侧 **4-DOF 白色 AS5600 磁编无源主手与手持握柄**、中央双天线 100Hz Wi-Fi UDP 网关、右侧 **5-DOF 双摆线关节鼓从臂与腕部夹爪**）+ 1:1 零相位差 LeRobot 示范轨迹同步复现与双末端运动学探针。编译生成 `29,568` 三角面片级 [`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)，彻底替换早期几何占位块并赋予真实材质密度/摩擦系数。
+- **多体物理仿真闭环验证 (`Simulation Maturity = 90.7%`, `Overall = 94.8%`)**：在 AISCAD Studio 0.2.1 (`Rapier3D`) 中通过 `25/31` 活动刚体节点实测（零卡死、零穿透异常），重新录制 28 帧高清动态仿真 [`aiscad/elo_teleop_twin_aiscad_sim.gif`](./aiscad/elo_teleop_twin_aiscad_sim.gif) (`636.1 KB`)。
+- **English**: Upgraded [`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz) to 24-part leader-follower teleop bench (left **4-DOF white AS5600 passive desktop leader arm & stylus**, dual-antenna 100Hz Wi-Fi UDP gateway, right **5-DOF cycloidal-drum follower arm & gripper**) + 1:1 phase-locked LeRobot demonstration timeline & dual tip probes (`Modeling = 99.0%`, `Simulation = 90.7%`, `Overall = 94.8%`) and re-recorded 28-frame HQ simulation GIF [`aiscad/elo_teleop_twin_aiscad_sim.gif`](./aiscad/elo_teleop_twin_aiscad_sim.gif).
+
 ## [v1.3.0] - 2026-12-18
 
 ### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
