@@ -32,6 +32,31 @@ Using an **ESP32-S3**, a **TCA9548A I2C multiplexer**, and **4× AS5600 12-bit m
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD Parametric CAD (`.scadz`) & Physics Simulation (v1.3.0)
+
+> **Required CAD & Simulation Tool**: All parametric CAD assets and multi-body mechanism assemblies in this repository include native **`.scadz`** archives designed to be opened, customized, and simulated in **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** (verified with Manifold CSG compilation and `Rapier3D` `19`-node rigid-body dynamics).
+
+<p align="center">
+  <img src="./aiscad/elo_teleop_twin_aiscad_sim.gif" alt="Embodied_Learning_Operator AISCAD Physics Simulation GIF" width="680"/>
+</p>
+
+| `.scadz` Archive | Type | How to Open & Simulate |
+|---|---|---|
+| **[`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)** | **⚡ Multi-Body Physics Simulation Assembly** (`assembly` + `sim.rigid`) | Open in **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** and click **"▶ Start Physics Simulation"** to run live dynamics (see [`aiscad/README.md`](./aiscad/README.md)) |
+| [`aiscad/as5600_magnet_holder_and_base.scadz`](./aiscad/as5600_magnet_holder_and_base.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`aiscad/elo_leader_arm_4dof.scadz`](./aiscad/elo_leader_arm_4dof.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad_parametric/as5600_magnet_holder_and_base.scadz`](./cad_parametric/as5600_magnet_holder_and_base.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+| [`cad_parametric/elo_leader_arm_4dof.scadz`](./cad_parametric/elo_leader_arm_4dof.scadz) | Parametric Part/Kit `.scadz` (with `preview.stl`) | Open in AISCAD Customizer & export printable STL |
+
+### v1.3.0 Engineering Highlights
+- Published printable 4-DOF passive AS5600 desktop leader arm CAD & STL kit ([`cad_parametric/stl/elo_leader_arm_4dof_kit.stl`](./cad_parametric/stl/elo_leader_arm_4dof_kit.stl)).
+- Unified 4-channel leader -> 5-DOF follower mapping (with `Q/E/R` keyboard J5 wrist jog & automatic 5th-channel support) and removed dead `Current_Sense` path and `export.log`.
+- Added joint zero/sign calibration & **LeRobot v2** dataset exporter [`程序/demo_teleoperation/calibration_and_recorder.py`](./程序/demo_teleoperation/calibration_and_recorder.py) plus ESP32-S3 firmware CI.
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## Architecture & Protocol
 
 ```mermaid

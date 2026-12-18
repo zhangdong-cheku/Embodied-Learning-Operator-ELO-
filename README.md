@@ -32,6 +32,31 @@ ESP32-S3 + TCA9548A + 4 路 AS5600 磁编码器 · 100 Hz Wi-Fi UDP 低延迟广
 
 ---
 
+<!-- AISCAD_SECTION_START -->
+## ⚡ AISCAD 参数化 CAD (`.scadz`) 与物理运动仿真 (v1.3.0)
+
+> **专用打开与物理仿真软件**：本仓库所有参数化 CAD 资产及整机多体运动机构均已提供原生 **`.scadz`** 工程包，需使用 **[AISCAD (v0.2.1+)](https://github.com/zhangdong-cheku/AISCAD)** 打开、调参拆解并运行刚体物理仿真（已通过 Manifold 几何编译与 `Rapier3D` `19` 刚体节点动态仿真测试）。
+
+<p align="center">
+  <img src="./aiscad/elo_teleop_twin_aiscad_sim.gif" alt="Embodied_Learning_Operator AISCAD 物理运动仿真动画" width="680"/>
+</p>
+
+| `.scadz` 资产路径 | 类型 | 打开与测试说明 |
+|---|---|---|
+| **[`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)** | **⚡ 多部件物理运动仿真总装包** (`assembly` + `sim.rigid`) | 用 **[AISCAD](https://github.com/zhangdong-cheku/AISCAD)** 打开后点击右侧 **「▶ 启动物理仿真」** 即可复现上方 GIF 运动（详细说明见 [`aiscad/README.md`](./aiscad/README.md)） |
+| [`aiscad/as5600_magnet_holder_and_base.scadz`](./aiscad/as5600_magnet_holder_and_base.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`aiscad/elo_leader_arm_4dof.scadz`](./aiscad/elo_leader_arm_4dof.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad_parametric/as5600_magnet_holder_and_base.scadz`](./cad_parametric/as5600_magnet_holder_and_base.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+| [`cad_parametric/elo_leader_arm_4dof.scadz`](./cad_parametric/elo_leader_arm_4dof.scadz) | 参数化零件/套件 `.scadz`（内置 `preview.stl`） | AISCAD 打开调参并一键导出 STL 3D 打印 |
+
+### v1.3.0 工程升级要点
+- 发布可 3D 打印复刻的 4-DOF 桌面无源 AS5600 主手结构套件 [`cad_parametric/elo_leader_arm_4dof.scad`](./cad_parametric/elo_leader_arm_4dof.scad) 及 [`cad_parametric/stl/elo_leader_arm_4dof_kit.stl`](./cad_parametric/stl/elo_leader_arm_4dof_kit.stl)。
+- 统一 4 路主手 → 5 轴从臂映射策略（支持键盘 `Q/E/R` 实时微调第 5 轴腕部俯仰或自动接入第 5 路编码器），清理遗留 `Current_Sense` 死路径与 334 KB `export.log`。
+- 新增关节零偏/方向标定与 **LeRobot v2** 示范数据集导出工具 [`程序/demo_teleoperation/calibration_and_recorder.py`](./程序/demo_teleoperation/calibration_and_recorder.py) 及 `AS5600read.ino` 编译 CI。
+
+---
+<!-- AISCAD_SECTION_END -->
+
 ## 系统架构与通信协议
 
 ```mermaid

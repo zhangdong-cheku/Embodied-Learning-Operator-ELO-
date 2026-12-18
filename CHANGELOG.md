@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/) 风格记录重要变更。
 
+## [v1.3.0] - 2026-12-18
+
+### AISCAD `.scadz` 物理运动仿真与完善方案落地 / AISCAD Physics Simulation & Engineering Upgrade
+- **AISCAD 原生 `.scadz` 与物理仿真 GIF**：为全部参数化 CAD 资产添加 `.scadz` 工程包，并构建多部件刚体物理仿真总装 [`aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz`](./aiscad/ELO_Teleop_Twin_AISCAD_Sim.scadz)，在 AISCAD Studio 0.2.1 (`Rapier3D`) 实测通过并录制动态仿真 [`aiscad/elo_teleop_twin_aiscad_sim.gif`](./aiscad/elo_teleop_twin_aiscad_sim.gif)。
+- 发布可 3D 打印复刻的 4-DOF 桌面无源 AS5600 主手结构套件 [`cad_parametric/elo_leader_arm_4dof.scad`](./cad_parametric/elo_leader_arm_4dof.scad) 及 [`cad_parametric/stl/elo_leader_arm_4dof_kit.stl`](./cad_parametric/stl/elo_leader_arm_4dof_kit.stl)。
+- 统一 4 路主手 → 5 轴从臂映射策略（支持键盘 `Q/E/R` 实时微调第 5 轴腕部俯仰或自动接入第 5 路编码器），清理遗留 `Current_Sense` 死路径与 334 KB `export.log`。
+- 新增关节零偏/方向标定与 **LeRobot v2** 示范数据集导出工具 [`程序/demo_teleoperation/calibration_and_recorder.py`](./程序/demo_teleoperation/calibration_and_recorder.py) 及 `AS5600read.ino` 编译 CI。
+
 ## [v1.2.0] - 2026-12-18
 
 ### 深度代码优化、参数化设计与全套工程方案 / Code, Design & Turnkey Solution Upgrade
